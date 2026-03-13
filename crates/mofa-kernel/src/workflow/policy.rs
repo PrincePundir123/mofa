@@ -466,8 +466,8 @@ mod tests {
             circuit_open_after: 5,
             circuit_reset_after: Duration::from_secs(45),
         };
-        let json = serde_json::to_string(&policy).unwrap();
-        let restored: NodePolicy = serde_json::from_str(&json).unwrap();
+        let json = serde_json::to_string(&policy).expect("Policy should serialize");
+        let restored: NodePolicy = serde_json::from_str(&json).expect("Policy JSON should deserialize");
         assert_eq!(restored.max_retries, 2);
         assert_eq!(restored.fallback_node.as_deref(), Some("fallback"));
         assert_eq!(restored.circuit_reset_after, Duration::from_secs(45));
